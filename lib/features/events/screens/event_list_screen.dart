@@ -1,4 +1,5 @@
 import 'package:event_list_task/core/constants/api_constants.dart';
+import 'package:event_list_task/core/constants/app_string.dart';
 import 'package:event_list_task/core/services/api_services.dart';
 import 'package:event_list_task/core/services/local_db.dart';
 import 'package:event_list_task/core/theme/app_color.dart';
@@ -47,7 +48,7 @@ class _EventListScreenState extends State<EventListScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: TextView(
-            text: 'Events',
+            text: AppString.eventListTitle,
             fontSize: 20,
             fontWeight: FontWeight.bold,
             textColor: AppColor.white,
@@ -75,7 +76,7 @@ class _EventListScreenState extends State<EventListScreen> {
             if (eventListProvider.isLoading) {
               return Center(child: circularProgress());
             } else if (eventListProvider.events.isEmpty) {
-              return Center(child: Text("No events found"));
+              return Center(child: Text(AppString.noEvents));
             } else {
               return ListView.builder(
                 padding: const EdgeInsets.only(top: 10, right: 10, left: 10),

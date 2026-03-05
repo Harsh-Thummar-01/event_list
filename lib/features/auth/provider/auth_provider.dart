@@ -1,3 +1,4 @@
+import 'package:event_list_task/core/constants/app_string.dart';
 import 'package:event_list_task/core/services/local_db.dart';
 import 'package:event_list_task/core/widgets/toast_message.dart';
 import 'package:event_list_task/features/auth/model/user_model.dart';
@@ -22,52 +23,26 @@ class AuthProvider extends ChangeNotifier with ToastMessage {
       if (userCredential.user != null) {
         final user = userCredential.user;
         if (user == null) {
-          showToast("Login Failed");
+          showToast(AppString.loginFailed);
           changeLoginStatus(false);
           return false;
         }
         final userModel = UserModel(uid: user.uid, email: user.email ?? '');
         LocalDbHelper().user = userModel;
-        showToast("Login Successful");
+        showToast(AppString.loginSuccessful);
         changeLoginStatus(false);
         return true;
       } else {
-        showToast("Login Failed");
+        showToast(AppString.loginFailed);
         changeLoginStatus(false);
         return false;
       }
     } on FirebaseAuthException catch (e) {
-      String message;
-
-      switch (e.code) {
-        case 'user-not-found':
-          message = "No user found with this email.";
-          break;
-
-        case 'wrong-password':
-          message = "Incorrect password.";
-          break;
-
-        case 'invalid-email':
-          message = "Invalid email address.";
-          break;
-
-        case 'user-disabled':
-          message = "This account has been disabled.";
-          break;
-
-        case 'too-many-requests':
-          message = "Too many attempts. Try again later.";
-          break;
-
-        default:
-          message = e.message ?? "Login Failed";
-      }
-      showToast(message);
+      loginErrorHandler(e);
       changeLoginStatus(false);
       return false;
     } catch (e) {
-      showToast("Something went wrong");
+      showToast(AppString.loginFailed);
       return false;
     } finally {
       changeLoginStatus(false);
@@ -86,48 +61,26 @@ class AuthProvider extends ChangeNotifier with ToastMessage {
       if (userCredential.user != null) {
         final user = userCredential.user;
         if (user == null) {
-          showToast("Registration Failed");
+          showToast(AppString.registrationFailed);
           changeLoginStatus(false);
           return false;
         }
         final userModel = UserModel(uid: user.uid, email: user.email ?? '');
         LocalDbHelper().user = userModel;
-        showToast("Registration Successful");
+        showToast(AppString.registrationSuccessful);
         changeLoginStatus(false);
         return true;
       } else {
-        showToast("Registration Failed");
+        showToast(AppString.registrationFailed);
         changeLoginStatus(false);
         return false;
       }
     } on FirebaseAuthException catch (e) {
-      String message;
-
-      switch (e.code) {
-        case 'email-already-in-use':
-          message = "This email is already in use.";
-          break;
-
-        case 'invalid-email':
-          message = "Invalid email address.";
-          break;
-
-        case 'operation-not-allowed':
-          message = "Email/password accounts are not enabled.";
-          break;
-
-        case 'weak-password':
-          message = "The password is too weak.";
-          break;
-
-        default:
-          message = e.message ?? "Registration Failed";
-      }
-      showToast(message);
+      registrationErrorHandler(e);
       changeLoginStatus(false);
       return false;
     } catch (e) {
-      showToast("Something went wrong");
+      showToast(AppString.registrationFailed);
       changeLoginStatus(false);
       return false;
     } finally {
@@ -142,11 +95,61 @@ class AuthProvider extends ChangeNotifier with ToastMessage {
     try {
       await FirebaseAuth.instance.signOut();
       LocalDbHelper().clearUserData();
-      showToast("Logged out successfully");
+      showToast(AppString.logoutSuccessful);
       return true;
     } catch (e) {
-      showToast("Something went wrong");
+      showToast(AppString.logoutFailed);
       return false;
+    }
+  }
+
+  void loginErrorHandler(FirebaseAuthException e) {
+    switch (e.code) {
+      case 'user-not-found':
+        showToast(AppString.notUser);
+        break;
+
+      case 'wrong-password':
+        showToast(AppString.wrongPassword);
+        break;
+
+      case 'invalid-email':
+        showToast(AppString.invalidEmail);
+        break;
+
+      case 'user-disabled':
+        showToast(AppString.userDisabled);
+        break;
+
+      case 'too-many-requests':
+        showToast(AppString.tooManyRequests);
+        break;
+
+      default:
+        showToast(e.message ?? AppString.loginFailed);
+    }
+  }
+
+  void registrationErrorHandler(FirebaseAuthException e) {
+    switch (e.code) {
+      case 'email-already-in-use':
+        showToast(AppString.emailAlreadyInUse);
+        break;
+
+      case 'invalid-email':
+        showToast(AppString.invalidEmail);
+        break;
+
+      case 'operation-not-allowed':
+        showToast(AppString.operationNotAllowed);
+        break;
+
+      case 'weak-password':
+        showToast(AppString.weakPassword);
+        break;
+
+      default:
+        showToast(e.message ?? AppString.registrationFailed);
     }
   }
 }
