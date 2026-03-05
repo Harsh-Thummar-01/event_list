@@ -39,7 +39,6 @@ class TextView extends StatelessWidget {
         color: textColor ?? AppColor.textColor,
         fontSize: fontSize ?? 14,
         fontWeight: fontWeight ?? FontWeight.w500,
-        fontFamily: fontFamily ?? 'Satoshi',
         height: height ?? 1.2,
       ),
     );

@@ -95,7 +95,7 @@ class _AppButtonState extends State<AppButton>
               color: widget.isLoading
                   ? AppColor.primaryColor.withValues(alpha: 0.6)
                   : widget.color ?? AppColor.primaryColor,
-              borderRadius: BorderRadius.circular(widget.borderRadius ?? 50),
+              borderRadius: BorderRadius.circular(widget.borderRadius ?? 8),
               border: widget.border,
             ),
             child: Center(
@@ -107,6 +107,7 @@ class _AppButtonState extends State<AppButton>
                         backgroundColor: Colors.black12,
                         strokeWidth: 2,
                         strokeCap: StrokeCap.round,
+                        color: AppColor.white,
                       ),
                     )
                   : widget.text != null

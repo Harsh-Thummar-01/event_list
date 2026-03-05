@@ -75,7 +75,10 @@ class AuthProvider extends ChangeNotifier with ToastMessage {
     }
   }
 
-  Future<bool> registerUser({required String email, required String password,}) async {
+  Future<bool> registerUser({
+    required String email,
+    required String password,
+  }) async {
     changeLoginStatus(true);
     try {
       final userCredential = await FirebaseAuth.instance
@@ -134,4 +137,16 @@ class AuthProvider extends ChangeNotifier with ToastMessage {
   }
 
   bool get isUserLoggedIn => LocalDbHelper().user != null;
+
+  Future<bool> logoutUser() async {
+    try {
+      await FirebaseAuth.instance.signOut();
+      LocalDbHelper().clearUserData();
+      showToast("Logged out successfully");
+      return true;
+    } catch (e) {
+      showToast("Something went wrong");
+      return false;
+    }
+  }
 }

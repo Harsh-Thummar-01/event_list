@@ -36,7 +36,20 @@ class LocalDbHelper {
     return UserModel.fromJson(jsonDecode(jsonString) as Map<String, dynamic>);
   }
 
+  set favouriteEvents(List<int> eventIds) {
+    _prefs?.setStringList(
+      'favouriteEvents',
+      eventIds.map((id) => id.toString()).toList(),
+    );
+  }
+
+  List<int> get favouriteEvents {
+    final stringList = _prefs?.getStringList('favouriteEvents') ?? [];
+    return stringList.map((id) => int.tryParse(id) ?? 0).toList();
+  }
+
   void clearUserData() {
     _prefs?.remove('user');
+    _prefs?.remove('favouriteEvents');
   }
 }
